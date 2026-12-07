@@ -1,0 +1,229 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "home0000000000000001",
+  "displayName": "Executive Overview",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F4F6F9'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "displayArea": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "p1chartbody00000024",
+      "target": "p1charttrans0000025",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1chartbody00000024",
+      "target": "p1charttopmodels026",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1chartbody00000024",
+      "target": "p1chartseller000027",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1chartbody00000024",
+      "target": "p1kpitotallist00018",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1chartbody00000024",
+      "target": "p1kpimedprice000019",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1chartbody00000024",
+      "target": "p1kpiavgprice000020",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1chartbody00000024",
+      "target": "p1kpiavgage00000021",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1chartbody00000024",
+      "target": "p1kpiavgmiles000022",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1chartbody00000024",
+      "target": "p1kpimodels00000023",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1chartbody00000024",
+      "target": "p1insightcat0000028",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1chartbody00000024",
+      "target": "p1insighttrans00029",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1chartbody00000024",
+      "target": "p1insightprice00030",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1charttrans0000025",
+      "target": "p1chartbody00000024",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1charttrans0000025",
+      "target": "p1charttopmodels026",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1charttrans0000025",
+      "target": "p1chartseller000027",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1charttrans0000025",
+      "target": "p1kpitotallist00018",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1charttrans0000025",
+      "target": "p1kpimedprice000019",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1charttrans0000025",
+      "target": "p1kpiavgprice000020",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1charttrans0000025",
+      "target": "p1kpiavgage00000021",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1charttrans0000025",
+      "target": "p1kpiavgmiles000022",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1charttrans0000025",
+      "target": "p1kpimodels00000023",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1charttrans0000025",
+      "target": "p1insightcat0000028",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1charttrans0000025",
+      "target": "p1insighttrans00029",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1charttrans0000025",
+      "target": "p1insightprice00030",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1charttopmodels026",
+      "target": "p1chartbody00000024",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1charttopmodels026",
+      "target": "p1charttrans0000025",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1charttopmodels026",
+      "target": "p1chartseller000027",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1charttopmodels026",
+      "target": "p1kpitotallist00018",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1charttopmodels026",
+      "target": "p1kpimedprice000019",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1charttopmodels026",
+      "target": "p1kpiavgprice000020",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1charttopmodels026",
+      "target": "p1kpiavgage00000021",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1charttopmodels026",
+      "target": "p1kpiavgmiles000022",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1charttopmodels026",
+      "target": "p1kpimodels00000023",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1charttopmodels026",
+      "target": "p1insightcat0000028",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1charttopmodels026",
+      "target": "p1insighttrans00029",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1charttopmodels026",
+      "target": "p1insightprice00030",
+      "type": "DataFilter"
+    }
+  ]
+}

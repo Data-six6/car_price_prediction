@@ -1,0 +1,178 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "drilldetail000000005",
+  "displayName": "Model & Segment Details",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "dtFilterModelGrouped",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "final_destination"
+              }
+            },
+            "Property": "model_grouped"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "dtFilterBodyType",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "final_destination"
+              }
+            },
+            "Property": "real_body_type"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "dtFilterSellerType",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "final_destination"
+              }
+            },
+            "Property": "seller_type"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "ModelSegmentDrillthrough",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "ParamModelGrouped",
+        "boundFilter": "dtFilterModelGrouped",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "final_destination"
+              }
+            },
+            "Property": "model_grouped"
+          }
+        }
+      },
+      {
+        "name": "ParamBodyType",
+        "boundFilter": "dtFilterBodyType",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "final_destination"
+              }
+            },
+            "Property": "real_body_type"
+          }
+        }
+      },
+      {
+        "name": "ParamSellerType",
+        "boundFilter": "dtFilterSellerType",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "final_destination"
+              }
+            },
+            "Property": "seller_type"
+          }
+        }
+      }
+    ]
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F4F6F9'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "displayArea": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "type": "Drillthrough",
+  "visualInteractions": [
+    {
+      "source": "dtchartpriceband0009",
+      "target": "dtcharttrans00000010",
+      "type": "DataFilter"
+    },
+    {
+      "source": "dtchartpriceband0009",
+      "target": "dtchartseller0000011",
+      "type": "DataFilter"
+    },
+    {
+      "source": "dtcharttrans00000010",
+      "target": "dtchartpriceband0009",
+      "type": "DataFilter"
+    },
+    {
+      "source": "dtcharttrans00000010",
+      "target": "dtchartseller0000011",
+      "type": "DataFilter"
+    },
+    {
+      "source": "dtchartseller0000011",
+      "target": "dtchartpriceband0009",
+      "type": "DataFilter"
+    },
+    {
+      "source": "dtchartseller0000011",
+      "target": "dtcharttrans00000010",
+      "type": "DataFilter"
+    }
+  ]
+}

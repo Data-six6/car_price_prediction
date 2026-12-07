@@ -1,0 +1,41 @@
+{
+  "name": "UsedCarAutomotiveTheme",
+  "dataColors": [
+    "#142B49",
+    "#245B86",
+    "#438EAD",
+    "#2E8B57",
+    "#E87524",
+    "#64748B",
+    "#0F766E",
+    "#D97706"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#142B49",
+  "tableAccent": "#245B86",
+  "good": "#2E8B57",
+  "bad": "#E87524",
+  "neutral": "#438EAD",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 24,
+      "color": "#142B49"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#142B49"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#142B49"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#334155"
+    }
+  }
+}

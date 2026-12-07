@@ -1,0 +1,65 @@
+{
+  "jira_ticket": "CDS-77",
+  "source_analysis_ticket": "CDS-76",
+  "dataset_summary": {
+    "total_listings": 15229,
+    "total_columns": 15,
+    "median_price_inr": 556000.0,
+    "mean_price_inr": 774537.9785278088,
+    "min_price_inr": 40000.0,
+    "max_price_inr": 39500000.0,
+    "median_age_years": 6.0,
+    "median_km_driven": 50000.0,
+    "unknown_body_type_count": 5317
+  },
+  "key_findings": [
+    {
+      "id": "depreciation_curve",
+      "headline": "Vehicles lose roughly 10.6% of listing value per year when comparing similar models and specs.",
+      "details": "Across reliable age groups (ages 1-15, 15,161 cars), median prices drop noticeably at Year 5 (₹6.00 Lakh, -13.7%), level off at ₹0.50 Lakh/year during Ages 6-9 (₹5.50 Lakh to ₹4.00 Lakh), and drop sharpest at Year 15 (₹1.43 Lakh, -25.0%)."
+    },
+    {
+      "id": "data_traps_explained",
+      "headline": "Both unusual price jumps (Age 2 vs. Age 1 and Age 25) reflect sample or data-entry effects, not rising car values.",
+      "details": "The Age-25 spike (₹10.00 Lakh) comes from 1 single BMW Series 320d record (while all other 151 BMW 3 Series cars are age 13 or younger). For Age 1 (n=220) vs. Age 2 (n=1134), matching identical models and specs narrows the +9.1% median gap to +0.29% (p=0.860)."
+    },
+    {
+      "id": "automatic_gearbox_premium",
+      "headline": "Automatics add ~9.6% to 16.8% to comparable vehicles (far below raw averages).",
+      "details": "Raw Automatic vs. Manual medians look up to +114.3% higher in Sedans mainly because Automatics are concentrated in luxury trims and larger engines. Holding specs and model constant shows adjusted Automatic premiums of Sedan +16.8%, SUV +14.8%, Hatchback +13.9%, MUV +9.6%."
+    },
+    {
+      "id": "dealer_vs_individual_pricing",
+      "headline": "Dealers list +15.69% (+₹80,000) higher overall, or +5.66% for equivalent cars.",
+      "details": "Dealers (9,446 listings, median ₹5.90 Lakh) stock 27.0% Automatics vs. 10.1% for Individuals (5,610 listings, median ₹5.10 Lakh). Trustmark Dealers (173 listings) focus on newer, lower-mileage stock (median 4 yrs, 28,810 km)."
+    }
+  ],
+  "business_recommendations": [
+    {
+      "audience": "Used-Car Dealership Pricing & Trade-In Teams",
+      "action": "Apply segment-specific Automatic premiums (+10% to +17%) instead of raw category averages.",
+      "rationale": "Avoid overpaying for Automatic trade-ins when raw segment medians are inflated by luxury trims."
+    },
+    {
+      "audience": "Inventory Managers",
+      "action": "Target 6-9 year cars for stable holding value and turn 9-10+ year stock early.",
+      "rationale": "Annual depreciation stabilizes around ₹0.50 Lakh/year at Ages 6-9 before accelerating sharply between Ages 10 and 15."
+    },
+    {
+      "audience": "Showroom Sales Teams",
+      "action": "Justify the ~5.7% like-for-like Dealer listing difference with transparent value-adds.",
+      "rationale": "Inspection certification, warranty options, and financing explain the modest gap over private listings (not pure profit margin)."
+    },
+    {
+      "audience": "BI & Analytics Maintainers",
+      "action": "Enforce minimum sample guardrails (n >= 30) and flag unmapped 'Unknown' body types in dashboards.",
+      "rationale": "Prevents single-row clerical anomalies (Age 25) and 34.9% unmapped body types from misleading stakeholders."
+    }
+  ],
+  "limitations": [
+    "Prices represent online asking/listing prices, not final negotiated sale prices or dealer acquisition costs.",
+    "Cross-sectional snapshot: adjacent age groups reflect different listing mixes at one point in time rather than tracking identical vehicles over years.",
+    "5,317 listings (34.91%) have 'Unknown' body type.",
+    "Service history, accident records, and city/state geography are not present in final_destination.csv."
+  ]
+}

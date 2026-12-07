@@ -18,7 +18,10 @@ venv/
 .vscode/
 .idea/
 
-# Generated outputs (keep the directory structure in Git)
+# Power BI local machine cache/settings
+**/.pbi/
+
+# Generated outputs (keep the directory structure and verified reports in Git)
 outputs/figures/**/*.png
 outputs/figures/**/*.jpg
 outputs/figures/**/*.jpeg
@@ -28,4 +31,7 @@ outputs/reports/*
 !outputs/reports/advanced_analysis_report.md
 !outputs/reports/advanced_analysis_metrics.json
 !outputs/reports/age_1_vs_2_metrics.json
+!outputs/reports/business_understanding_CDS-73.md
+!outputs/reports/cds77_business_insights.md
+!outputs/reports/cds77_insights_summary.json
 !outputs/reports/powerbi_dashboard_design_spec.md

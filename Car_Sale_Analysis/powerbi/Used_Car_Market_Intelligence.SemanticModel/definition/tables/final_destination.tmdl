@@ -1,0 +1,480 @@
+table final_destination
+	lineageTag: f0000000-0000-4000-8000-000000000001
+
+	measure 'Total Listings' = COUNTROWS(final_destination)
+		formatString: #,0
+		lineageTag: f1000000-0001-4000-8000-000000000001
+
+	measure 'Median Listing Price' = MEDIAN(final_destination[selling_price])
+		formatString: "₹"#,0
+		lineageTag: f1000000-0002-4000-8000-000000000002
+
+	measure 'Average Listing Price' = AVERAGE(final_destination[selling_price])
+		formatString: "₹"#,0
+		lineageTag: f1000000-0003-4000-8000-000000000003
+
+	measure 'Average Vehicle Age' = AVERAGE(final_destination[vehicle_age])
+		formatString: 0.0
+		lineageTag: f1000000-0004-4000-8000-000000000004
+
+	measure 'Average Mileage' = AVERAGE(final_destination[km_driven])
+		formatString: #,0
+		lineageTag: f1000000-0005-4000-8000-000000000005
+
+	measure 'Median Mileage' = MEDIAN(final_destination[km_driven])
+		formatString: #,0
+		lineageTag: f1000000-0006-4000-8000-000000000006
+
+	measure 'Total Models' = DISTINCTCOUNT(final_destination[model])
+		formatString: #,0
+		lineageTag: f1000000-0007-4000-8000-000000000007
+
+	measure 'Total Model Groups' = DISTINCTCOUNT(final_destination[model_grouped])
+		formatString: #,0
+		lineageTag: f1000000-0008-4000-8000-000000000008
+
+	measure 'Dealer Listings' = CALCULATE([Total Listings], final_destination[seller_type] = "Dealer")
+		formatString: #,0
+		lineageTag: f1000000-0009-4000-8000-000000000009
+
+	measure 'Individual Listings' = CALCULATE([Total Listings], final_destination[seller_type] = "Individual")
+		formatString: #,0
+		lineageTag: f1000000-0010-4000-8000-000000000010
+
+	measure 'Trustmark Dealer Listings' = CALCULATE([Total Listings], final_destination[seller_type] = "Trustmark Dealer")
+		formatString: #,0
+		lineageTag: f1000000-0011-4000-8000-000000000011
+
+	measure 'Automatic Listings' = CALCULATE([Total Listings], final_destination[transmission_type] = "Automatic")
+		formatString: #,0
+		lineageTag: f1000000-0012-4000-8000-000000000012
+
+	measure 'Manual Listings' = CALCULATE([Total Listings], final_destination[transmission_type] = "Manual")
+		formatString: #,0
+		lineageTag: f1000000-0013-4000-8000-000000000013
+
+	measure 'YoY Price Change %' =
+			VAR CurrAge = SELECTEDVALUE(final_destination[vehicle_age])
+			VAR CurrMed = [Median Listing Price]
+			VAR PrevMed =
+				CALCULATE(
+					[Median Listing Price],
+					REMOVEFILTERS(final_destination[vehicle_age]),
+					final_destination[vehicle_age] = CurrAge - 1
+				)
+			RETURN
+				IF(
+					NOT ISBLANK(CurrAge) && NOT ISBLANK(PrevMed) && PrevMed > 0,
+					DIVIDE(CurrMed - PrevMed, PrevMed)
+				)
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: f1000000-0014-4000-8000-000000000014
+
+	measure 'Age 25 Anomaly Summary' =
+			VAR Cnt = CALCULATE([Total Listings], final_destination[vehicle_age] = 25)
+			VAR MedP = CALCULATE([Median Listing Price], final_destination[vehicle_age] = 25)
+			VAR MedKm = CALCULATE([Median Mileage], final_destination[vehicle_age] = 25)
+			RETURN
+				IF(
+					Cnt = 0,
+					"No Age-25 records in current filter selection.",
+					"n = " & FORMAT(Cnt, "#,0") & " listing | Median Price: ₹" & FORMAT(MedP, "#,0") & " | Median Usage: " & FORMAT(MedKm, "#,0") & " km (Low-sample flag: n < 30; retained transparently, not auto-deleted)."
+				)
+		lineageTag: f1000000-0015-4000-8000-000000000015
+
+	measure 'Insight Top Category' =
+			VAR TotalAll = [Total Listings]
+			VAR MappedCats =
+				ADDCOLUMNS(
+					FILTER(
+						VALUES(final_destination[real_body_type]),
+						final_destination[real_body_type] <> "Unknown" && NOT ISBLANK(final_destination[real_body_type])
+					),
+					"Cnt", [Total Listings]
+				)
+			VAR TopRow =
+				TOPN(1, MappedCats, [Cnt], DESC, final_destination[real_body_type], ASC)
+			VAR TopCat = MAXX(TopRow, final_destination[real_body_type])
+			VAR TopCnt = MAXX(TopRow, [Cnt])
+			VAR UnkCnt = CALCULATE([Total Listings], final_destination[real_body_type] = "Unknown")
+			VAR PctTotal = DIVIDE(TopCnt, TotalAll, 0)
+			RETURN
+				IF(
+					ISBLANK(TopCat),
+					"No mapped body-type records in current selection.",
+					TopCat & " leads known body types with " & FORMAT(TopCnt, "#,0") & " listings (" & FORMAT(PctTotal, "0.0%") & " of total; " & FORMAT(UnkCnt, "#,0") & " marked Unknown)."
+				)
+		lineageTag: f1000000-0016-4000-8000-000000000016
+
+	measure 'Insight Top Transmission' =
+			VAR TotalAll = [Total Listings]
+			VAR TransRows =
+				ADDCOLUMNS(
+					VALUES(final_destination[transmission_type]),
+					"Cnt", [Total Listings]
+				)
+			VAR TopRow =
+				TOPN(1, TransRows, [Cnt], DESC, final_destination[transmission_type], ASC)
+			VAR TopTrans = MAXX(TopRow, final_destination[transmission_type])
+			VAR TopCnt = MAXX(TopRow, [Cnt])
+			VAR PctTotal = DIVIDE(TopCnt, TotalAll, 0)
+			RETURN
+				IF(
+					ISBLANK(TopTrans),
+					"No transmission records in current selection.",
+					TopTrans & " accounts for " & FORMAT(TopCnt, "#,0") & " of " & FORMAT(TotalAll, "#,0") & " listings (" & FORMAT(PctTotal, "0.0%") & ")."
+				)
+		lineageTag: f1000000-0017-4000-8000-000000000017
+
+	measure 'Insight Price Characteristics' =
+			VAR MedP = [Median Listing Price]
+			VAR AvgP = [Average Listing Price]
+			VAR MinP = MIN(final_destination[selling_price])
+			VAR MaxP = MAX(final_destination[selling_price])
+			RETURN
+				IF(
+					ISBLANK(MedP),
+					"No listing price data in current selection.",
+					"Median ₹" & FORMAT(MedP, "#,0") & " vs. Mean ₹" & FORMAT(AvgP, "#,0") & " (range ₹" & FORMAT(MinP, "#,0") & "–₹" & FORMAT(MaxP, "#,0") & ")."
+				)
+		lineageTag: f1000000-0018-4000-8000-000000000018
+
+	measure 'Selected Comparison Value' =
+			VAR Choice = SELECTEDVALUE('Metric Selector'[Metric], "Median Listing Price")
+			RETURN
+				SWITCH(
+					Choice,
+					"Median Listing Price", [Median Listing Price],
+					"Average Listing Price", [Average Listing Price],
+					"Total Listings", [Total Listings],
+					"Average Mileage", [Average Mileage],
+					[Median Listing Price]
+				)
+		formatString: #,0
+		lineageTag: f1000000-0019-4000-8000-000000000019
+
+	measure 'Title Dynamic Body Type' =
+			VAR Trans = SELECTEDVALUE(final_destination[transmission_type])
+			VAR Seller = SELECTEDVALUE(final_destination[seller_type])
+			VAR Suffix =
+				IF(NOT ISBLANK(Trans) && NOT ISBLANK(Seller), " — " & Seller & " " & Trans,
+					IF(NOT ISBLANK(Trans), " — " & Trans,
+						IF(NOT ISBLANK(Seller), " — " & Seller, "")))
+			RETURN "LISTINGS BY BODY TYPE" & UPPER(Suffix)
+		lineageTag: f1000000-0020-4000-8000-000000000020
+
+	measure 'Title Dynamic Top Models' =
+			VAR Body = SELECTEDVALUE(final_destination[real_body_type])
+			VAR Trans = SELECTEDVALUE(final_destination[transmission_type])
+			VAR Suffix =
+				IF(NOT ISBLANK(Body) && NOT ISBLANK(Trans), " — " & Body & " (" & Trans & ")",
+					IF(NOT ISBLANK(Body), " — " & Body,
+						IF(NOT ISBLANK(Trans), " — " & Trans, "")))
+			RETURN "TOP 10 VEHICLE MODELS" & UPPER(Suffix)
+		lineageTag: f1000000-0021-4000-8000-000000000021
+
+	measure 'Title Dynamic Seller Price' =
+			VAR Mod = SELECTEDVALUE(final_destination[model_grouped])
+			VAR Body = SELECTEDVALUE(final_destination[real_body_type])
+			VAR Choice = SELECTEDVALUE('Metric Selector'[Metric], "Median Listing Price")
+			VAR Target = IF(NOT ISBLANK(Mod), " FOR " & UPPER(Mod), IF(NOT ISBLANK(Body), " — " & UPPER(Body), ""))
+			RETURN UPPER(Choice) & " BY SELLER TYPE" & Target
+		lineageTag: f1000000-0022-4000-8000-000000000022
+
+	measure 'Title Dynamic Body Price' =
+			VAR Trans = SELECTEDVALUE(final_destination[transmission_type])
+			VAR Seller = SELECTEDVALUE(final_destination[seller_type])
+			VAR Suffix =
+				IF(NOT ISBLANK(Trans), " — " & UPPER(Trans),
+					IF(NOT ISBLANK(Seller), " — " & UPPER(Seller), ""))
+			RETURN "MEDIAN LISTING PRICE BY BODY TYPE" & Suffix
+		lineageTag: f1000000-0023-4000-8000-000000000023
+
+	measure 'Title Dynamic Age Curve' =
+			VAR Mod = SELECTEDVALUE(final_destination[model_grouped])
+			VAR Body = SELECTEDVALUE(final_destination[real_body_type])
+			VAR Trans = SELECTEDVALUE(final_destination[transmission_type])
+			VAR Focus = IF(NOT ISBLANK(Mod), " — " & UPPER(Mod), IF(NOT ISBLANK(Body), " — " & UPPER(Body), IF(NOT ISBLANK(Trans), " — " & UPPER(Trans), "")))
+			RETURN "MEDIAN PRICE & SAMPLE SIZE BY AGE" & Focus
+		lineageTag: f1000000-0024-4000-8000-000000000024
+
+	measure 'Title Selected Segment' =
+			VAR Mod = SELECTEDVALUE(final_destination[model_grouped])
+			VAR Body = SELECTEDVALUE(final_destination[real_body_type])
+			VAR Seller = SELECTEDVALUE(final_destination[seller_type])
+			VAR Trans = SELECTEDVALUE(final_destination[transmission_type])
+			RETURN
+				IF(NOT ISBLANK(Mod), "Vehicle Model: " & Mod,
+					IF(NOT ISBLANK(Body), "Body Type: " & Body,
+						IF(NOT ISBLANK(Seller), "Seller Type: " & Seller,
+							IF(NOT ISBLANK(Trans), "Transmission: " & Trans, "All Used Car Listings"))))
+		lineageTag: f1000000-0025-4000-8000-000000000025
+
+	measure 'Tooltip Header' =
+			VAR Mod = SELECTEDVALUE(final_destination[model_grouped])
+			VAR Body = SELECTEDVALUE(final_destination[real_body_type])
+			VAR Seller = SELECTEDVALUE(final_destination[seller_type])
+			VAR Trans = SELECTEDVALUE(final_destination[transmission_type])
+			VAR Eng = SELECTEDVALUE(final_destination[Engine Capacity Tier])
+			VAR Age = SELECTEDVALUE(final_destination[vehicle_age])
+			VAR PriceB = SELECTEDVALUE(final_destination[Price Band])
+			RETURN
+				IF(NOT ISBLANK(Mod), Mod & " — Model Snapshot",
+					IF(NOT ISBLANK(Age), "Vehicle Age: " & Age & " Yrs — Snapshot",
+						IF(NOT ISBLANK(Body) && NOT ISBLANK(PriceB), Body & " (" & PriceB & ")",
+							IF(NOT ISBLANK(Body) && NOT ISBLANK(Trans), Body & " — " & Trans,
+								IF(NOT ISBLANK(Eng) && NOT ISBLANK(Trans), Eng & " — " & Trans,
+									IF(NOT ISBLANK(Body), Body & " — Segment Snapshot",
+										IF(NOT ISBLANK(Seller), Seller & " — Seller Snapshot",
+											IF(NOT ISBLANK(Eng), Eng & " — Engine Tier",
+												IF(NOT ISBLANK(PriceB), PriceB & " — Price Tier",
+													IF(NOT ISBLANK(Trans), Trans & " — Transmission", "Market Snapshot"))))))))))
+		lineageTag: f1000000-0026-4000-8000-000000000026
+
+	measure 'Min Listing Price' = MIN(final_destination[selling_price])
+		formatString: "₹"#,0
+		lineageTag: f1000000-0027-4000-8000-000000000027
+
+	measure 'Price Q1 (25%)' = PERCENTILE.INC(final_destination[selling_price], 0.25)
+		formatString: "₹"#,0
+		lineageTag: f1000000-0028-4000-8000-000000000028
+
+	measure 'Price Q3 (75%)' = PERCENTILE.INC(final_destination[selling_price], 0.75)
+		formatString: "₹"#,0
+		lineageTag: f1000000-0029-4000-8000-000000000029
+
+	measure 'Max Listing Price' = MAX(final_destination[selling_price])
+		formatString: "₹"#,0
+		lineageTag: f1000000-0030-4000-8000-000000000030
+
+	measure 'Overall Market Median Price' = CALCULATE(MEDIAN(final_destination[selling_price]), ALL(final_destination))
+		formatString: "₹"#,0
+		lineageTag: f1000000-0031-4000-8000-000000000031
+
+	measure 'Market Price P90 Benchmark' = CALCULATE(PERCENTILE.INC(final_destination[selling_price], 0.90), ALL(final_destination))
+		formatString: "₹"#,0
+		lineageTag: f1000000-0032-4000-8000-000000000032
+
+	measure 'Dealer Median Price' = CALCULATE([Median Listing Price], final_destination[seller_type] = "Dealer")
+		formatString: "₹"#,0
+		lineageTag: f1000000-0033-4000-8000-000000000033
+
+	measure 'Individual Median Price' = CALCULATE([Median Listing Price], final_destination[seller_type] = "Individual")
+		formatString: "₹"#,0
+		lineageTag: f1000000-0034-4000-8000-000000000034
+
+	measure 'Trustmark Median Price' = CALCULATE([Median Listing Price], final_destination[seller_type] = "Trustmark Dealer")
+		formatString: "₹"#,0
+		lineageTag: f1000000-0035-4000-8000-000000000035
+
+	measure 'Dealer Avg Age' = CALCULATE([Average Vehicle Age], final_destination[seller_type] = "Dealer")
+		formatString: 0.0
+		lineageTag: f1000000-0036-4000-8000-000000000036
+
+	measure 'Individual Avg Age' = CALCULATE([Average Vehicle Age], final_destination[seller_type] = "Individual")
+		formatString: 0.0
+		lineageTag: f1000000-0037-4000-8000-000000000037
+
+	measure 'Automatic Share %' = DIVIDE([Automatic Listings], [Total Listings], 0)
+		formatString: 0.0%
+		lineageTag: f1000000-0038-4000-8000-000000000038
+
+	column model
+		dataType: string
+		lineageTag: c1000000-0001-4000-8000-000000000001
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_age
+		dataType: int64
+		formatString: 0
+		lineageTag: c1000000-0002-4000-8000-000000000002
+		summarizeBy: sum
+		sourceColumn: vehicle_age
+
+		annotation SummarizationSetBy = Automatic
+
+	column km_driven
+		dataType: int64
+		formatString: #,0
+		lineageTag: c1000000-0003-4000-8000-000000000003
+		summarizeBy: sum
+		sourceColumn: km_driven
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_type
+		dataType: string
+		lineageTag: c1000000-0004-4000-8000-000000000004
+		summarizeBy: none
+		sourceColumn: seller_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column transmission_type
+		dataType: string
+		lineageTag: c1000000-0005-4000-8000-000000000005
+		summarizeBy: none
+		sourceColumn: transmission_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column mileage
+		dataType: double
+		lineageTag: c1000000-0006-4000-8000-000000000006
+		summarizeBy: sum
+		sourceColumn: mileage
+
+		annotation SummarizationSetBy = Automatic
+
+	column engine
+		dataType: int64
+		formatString: 0
+		lineageTag: c1000000-0007-4000-8000-000000000007
+		summarizeBy: sum
+		sourceColumn: engine
+
+		annotation SummarizationSetBy = Automatic
+
+	column max_power
+		dataType: double
+		lineageTag: c1000000-0008-4000-8000-000000000008
+		summarizeBy: sum
+		sourceColumn: max_power
+
+		annotation SummarizationSetBy = Automatic
+
+	column selling_price
+		dataType: int64
+		formatString: "₹"#,0
+		lineageTag: c1000000-0009-4000-8000-000000000009
+		summarizeBy: sum
+		sourceColumn: selling_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column real_typical_owner_type
+		dataType: string
+		lineageTag: c1000000-0010-4000-8000-000000000010
+		summarizeBy: none
+		sourceColumn: real_typical_owner_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column real_avg_owner_count
+		dataType: double
+		lineageTag: c1000000-0011-4000-8000-000000000011
+		summarizeBy: sum
+		sourceColumn: real_avg_owner_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column real_common_trim
+		dataType: string
+		lineageTag: c1000000-0012-4000-8000-000000000012
+		summarizeBy: none
+		sourceColumn: real_common_trim
+
+		annotation SummarizationSetBy = Automatic
+
+	column real_new_ex_showroom_price
+		dataType: double
+		lineageTag: c1000000-0013-4000-8000-000000000013
+		summarizeBy: sum
+		sourceColumn: real_new_ex_showroom_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column real_body_type
+		dataType: string
+		lineageTag: c1000000-0014-4000-8000-000000000014
+		summarizeBy: none
+		sourceColumn: real_body_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column model_grouped
+		dataType: string
+		lineageTag: c1000000-0015-4000-8000-000000000015
+		summarizeBy: none
+		sourceColumn: model_grouped
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Engine Capacity Tier'
+		dataType: string
+		lineageTag: c1000000-0016-4000-8000-000000000016
+		summarizeBy: none
+		sourceColumn: Engine Capacity Tier
+		sortByColumn: 'Engine Tier Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Engine Tier Sort'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c1000000-0017-4000-8000-000000000017
+		summarizeBy: none
+		sourceColumn: Engine Tier Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Price Band'
+		dataType: string
+		lineageTag: c1000000-0018-4000-8000-000000000018
+		summarizeBy: none
+		sourceColumn: Price Band
+		sortByColumn: 'Price Band Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Price Band Sort'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c1000000-0019-4000-8000-000000000019
+		summarizeBy: none
+		sourceColumn: Price Band Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vehicle Age Group'
+		dataType: string
+		lineageTag: c1000000-0020-4000-8000-000000000020
+		summarizeBy: none
+		sourceColumn: Vehicle Age Group
+		sortByColumn: 'Age Group Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age Group Sort'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c1000000-0021-4000-8000-000000000021
+		summarizeBy: none
+		sourceColumn: Age Group Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition final_destination = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\USER\OneDrive - Cambodia Academy of Digital Technology\Car_Sale_Analysis\car_price_prediction\Car_Sale_Analysis\data\final_destination.csv"), [Delimiter = ",", Columns = 15, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				  #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"model", type text}, {"vehicle_age", Int64.Type}, {"km_driven", Int64.Type}, {"seller_type", type text}, {"transmission_type", type text}, {"mileage", type number}, {"engine", Int64.Type}, {"max_power", type number}, {"selling_price", Int64.Type}, {"real_typical_owner_type", type text}, {"real_avg_owner_count", type number}, {"real_common_trim", type text}, {"real_new_ex_showroom_price", type number}, {"real_body_type", type text}, {"model_grouped", type text}}),
+				  #"Added Engine Tier" = Table.AddColumn(#"Changed Type", "Engine Capacity Tier", each if [engine] < 1000 then "< 1,000 cc" else if [engine] < 1500 then "1,000–1,499 cc" else if [engine] < 2000 then "1,500–1,999 cc" else if [engine] < 2500 then "2,000–2,499 cc" else "2,500+ cc", type text),
+				  #"Added Engine Sort" = Table.AddColumn(#"Added Engine Tier", "Engine Tier Sort", each if [engine] < 1000 then 1 else if [engine] < 1500 then 2 else if [engine] < 2000 then 3 else if [engine] < 2500 then 4 else 5, Int64.Type),
+				  #"Added Price Band" = Table.AddColumn(#"Added Engine Sort", "Price Band", each if [selling_price] < 300000 then "< ₹3L" else if [selling_price] < 500000 then "₹3L–₹5L" else if [selling_price] < 800000 then "₹5L–₹8L" else if [selling_price] < 1200000 then "₹8L–₹12L" else if [selling_price] < 2000000 then "₹12L–₹20L" else "₹20L+", type text),
+				  #"Added Price Band Sort" = Table.AddColumn(#"Added Price Band", "Price Band Sort", each if [selling_price] < 300000 then 1 else if [selling_price] < 500000 then 2 else if [selling_price] < 800000 then 3 else if [selling_price] < 1200000 then 4 else if [selling_price] < 2000000 then 5 else 6, Int64.Type),
+				  #"Added Age Group" = Table.AddColumn(#"Added Price Band Sort", "Vehicle Age Group", each if [vehicle_age] <= 2 then "0–2 yrs" else if [vehicle_age] <= 5 then "3–5 yrs" else if [vehicle_age] <= 9 then "6–9 yrs" else if [vehicle_age] <= 15 then "10–15 yrs" else "16+ yrs (Low n)", type text),
+				  #"Added Age Group Sort" = Table.AddColumn(#"Added Age Group", "Age Group Sort", each if [vehicle_age] <= 2 then 1 else if [vehicle_age] <= 5 then 2 else if [vehicle_age] <= 9 then 3 else if [vehicle_age] <= 15 then 4 else 5, Int64.Type)
+				in
+				  #"Added Age Group Sort"
+
+	annotation PBI_ResultType = Table
+

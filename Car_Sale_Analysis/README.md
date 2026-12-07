@@ -7,25 +7,32 @@ Exploratory and advanced statistical analysis of the CarDekho used-car listings 
 - `data/final_destination.csv` — processed `15,229`-listing dataset used by the CDS-76 advanced analysis (`data/raw/` kept unchanged).
 - `notebooks/` — six foundational exploratory analysis notebooks (`01`–`06`).
 - `advanced_analysis/` — four executed CDS-76 notebooks (`depreciation_analysis.ipynb`, `transmission_body_analysis.ipynb`, `seller_dynamics_analysis.ipynb`, `statistical_testing.ipynb`).
-- `advanced_analysis/scripts/` — reproducible modular Python pipeline (`common.py`, `depreciation_analysis.py`, `transmission_body_analysis.py`, `seller_dynamics_analysis.py`, `statistical_testing.py`, `run_all_analysis.py`).
+- `advanced_analysis/scripts/` — **`CDS-76` Advanced Analysis** reproducible Python pipeline (`common.py`, `depreciation_analysis.py`, `transmission_body_analysis.py`, `seller_dynamics_analysis.py`, `statistical_testing.py`, `run_all_analysis.py`).
+- `insights/` — **`CDS-77` Business Insights** standalone script (`generate_insights.py`) that reads validated `CDS-76` JSON metrics and exports stakeholder-ready business findings (`outputs/reports/cds77_business_insights.md` and `outputs/reports/cds77_insights_summary.json`).
 - `outputs/advanced_analysis/` — 11 publication-quality 300 DPI visualizations for CDS-76.
-- `outputs/reports/` — executive report (`advanced_analysis_report.md`) and validated metrics (`advanced_analysis_metrics.json`).
+- `outputs/reports/` — executive technical report (`advanced_analysis_report.md`), validated metrics (`advanced_analysis_metrics.json`), and `CDS-77` business insights (`cds77_business_insights.md`, `cds77_insights_summary.json`).
 - `outputs/figures/` — exported figures for the foundational exploratory notebooks.
-- `src/` — foundational plotting style and figure-saving helper.
+- `powerbi/` — completed 5-page Power BI Project (`Used_Car_Market_Intelligence.pbip`, PBIR + TMDL semantic model, automotive theme, and documentation).
+- `lms_submission/` — Session 9/10 LMS submission deliverables (`01_Local_Execution_Instructions.pdf`, `04_Technical_Handoff_Document.pdf`).
+- `src/` — shared paths, semantic palette, plotting style, and figure-saving helper.
 
 ## Setup & Reproduction
 
-Install dependencies (including `statsmodels` for HC3 robust OLS and Wald tests) and run the full CDS-76 pipeline:
+Install dependencies (including `statsmodels` for HC3 robust OLS and Wald tests) and run the separated **CDS-76** (Advanced Analysis) and **CDS-77** (Business Insights) scripts:
 
 ```bash
 python -m pip install -r requirements.txt
+# 1) CDS-76: Run statistical models, hypothesis tests, and chart exports
 python advanced_analysis/scripts/run_all_analysis.py
+# 2) CDS-77: Generate plain-English business insights & recommendations from CDS-76 outputs
+python insights/generate_insights.py
 ```
 
 In Windows environments with Anaconda alongside an isolated Python installation, execute with the Anaconda interpreter that provides `statsmodels`, `scipy`, `seaborn`, `nbformat`, and `nbconvert`:
 
 ```powershell
 C:\Users\USER\anaconda3\python.exe advanced_analysis\scripts\run_all_analysis.py
+C:\Users\USER\anaconda3\python.exe insights\generate_insights.py
 ```
 
 ## CDS-76 Advanced Analysis Summary

@@ -1,0 +1,40 @@
+table 'Metric Selector'
+	lineageTag: m0000000-0000-4000-8000-000000000001
+
+	column Metric
+		dataType: string
+		lineageTag: m0000000-0001-4000-8000-000000000001
+		summarizeBy: none
+		sourceColumn: Metric
+		sortByColumn: 'Metric Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Metric Sort'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: m0000000-0002-4000-8000-000000000002
+		summarizeBy: none
+		sourceColumn: Metric Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Metric Selector' = m
+		mode: import
+		source =
+				let
+				  Source = #table(
+				    type table [Metric = text, #"Metric Sort" = Int64.Type],
+				    {
+				      {"Median Listing Price", 1},
+				      {"Average Listing Price", 2},
+				      {"Total Listings", 3},
+				      {"Average Mileage", 4}
+				    }
+				  )
+				in
+				  Source
+
+	annotation PBI_ResultType = Table
+

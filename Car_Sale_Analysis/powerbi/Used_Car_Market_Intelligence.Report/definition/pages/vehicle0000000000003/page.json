@@ -1,0 +1,224 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "vehicle0000000000003",
+  "displayName": "Vehicle Analysis",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F4F6F9'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "displayArea": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "p3chartagecombo0020",
+      "target": "p3chartkmprice00022",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p3chartagecombo0020",
+      "target": "p3charttrbody000024",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p3chartagecombo0020",
+      "target": "p3chartengine000023",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p3chartagecombo0020",
+      "target": "p3chartribbon000028",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p3chartagecombo0020",
+      "target": "p3anomalyage2500027",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p3chartagecombo0020",
+      "target": "p3kpitotal000000019",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p3chartagecombo0020",
+      "target": "p3kpimedian00000026",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p3chartkmprice00022",
+      "target": "p3chartagecombo0020",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p3chartkmprice00022",
+      "target": "p3charttrbody000024",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p3chartkmprice00022",
+      "target": "p3chartengine000023",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p3chartkmprice00022",
+      "target": "p3chartribbon000028",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p3chartkmprice00022",
+      "target": "p3anomalyage2500027",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p3chartkmprice00022",
+      "target": "p3kpitotal000000019",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p3chartkmprice00022",
+      "target": "p3kpimedian00000026",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p3charttrbody000024",
+      "target": "p3chartagecombo0020",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p3charttrbody000024",
+      "target": "p3chartkmprice00022",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p3charttrbody000024",
+      "target": "p3chartengine000023",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p3charttrbody000024",
+      "target": "p3chartribbon000028",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p3charttrbody000024",
+      "target": "p3anomalyage2500027",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p3charttrbody000024",
+      "target": "p3kpitotal000000019",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p3charttrbody000024",
+      "target": "p3kpimedian00000026",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p3chartengine000023",
+      "target": "p3chartagecombo0020",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p3chartengine000023",
+      "target": "p3chartkmprice00022",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p3chartengine000023",
+      "target": "p3charttrbody000024",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p3chartengine000023",
+      "target": "p3chartribbon000028",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p3chartengine000023",
+      "target": "p3anomalyage2500027",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p3chartengine000023",
+      "target": "p3kpitotal000000019",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p3chartengine000023",
+      "target": "p3kpimedian00000026",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p3chartribbon000028",
+      "target": "p3chartagecombo0020",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p3chartribbon000028",
+      "target": "p3chartkmprice00022",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p3chartribbon000028",
+      "target": "p3charttrbody000024",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p3chartribbon000028",
+      "target": "p3chartengine000023",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p3chartribbon000028",
+      "target": "p3anomalyage2500027",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p3chartribbon000028",
+      "target": "p3kpitotal000000019",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p3chartribbon000028",
+      "target": "p3kpimedian00000026",
+      "type": "DataFilter"
+    }
+  ]
+}

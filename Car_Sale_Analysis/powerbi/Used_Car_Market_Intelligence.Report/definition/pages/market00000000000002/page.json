@@ -1,0 +1,189 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "market00000000000002",
+  "displayName": "Market Overview",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F4F6F9'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "displayArea": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "p2chartmodelpric024",
+      "target": "p2chartseller000023",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p2chartmodelpric024",
+      "target": "p2chartagedist00025",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p2chartmodelpric024",
+      "target": "p2chartribbon000034",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p2chartmodelpric024",
+      "target": "p2kpicounttop000030",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p2chartmodelpric024",
+      "target": "p2kpimodtop00000031",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p2chartmodelpric024",
+      "target": "p2kpiautotop0000032",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p2chartmodelpric024",
+      "target": "p2kpidealertop00033",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p2chartseller000023",
+      "target": "p2chartmodelpric024",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p2chartseller000023",
+      "target": "p2chartagedist00025",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p2chartseller000023",
+      "target": "p2chartribbon000034",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p2chartseller000023",
+      "target": "p2kpicounttop000030",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p2chartseller000023",
+      "target": "p2kpimodtop00000031",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p2chartseller000023",
+      "target": "p2kpiautotop0000032",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p2chartseller000023",
+      "target": "p2kpidealertop00033",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p2chartagedist00025",
+      "target": "p2chartmodelpric024",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p2chartagedist00025",
+      "target": "p2chartseller000023",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p2chartagedist00025",
+      "target": "p2chartribbon000034",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p2chartagedist00025",
+      "target": "p2kpicounttop000030",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p2chartagedist00025",
+      "target": "p2kpimodtop00000031",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p2chartagedist00025",
+      "target": "p2kpiautotop0000032",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p2chartagedist00025",
+      "target": "p2kpidealertop00033",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p2chartribbon000034",
+      "target": "p2chartmodelpric024",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p2chartribbon000034",
+      "target": "p2chartseller000023",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p2chartribbon000034",
+      "target": "p2chartagedist00025",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p2chartribbon000034",
+      "target": "p2kpicounttop000030",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p2chartribbon000034",
+      "target": "p2kpimodtop00000031",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p2chartribbon000034",
+      "target": "p2kpiautotop0000032",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p2chartribbon000034",
+      "target": "p2kpidealertop00033",
+      "type": "DataFilter"
+    }
+  ]
+}
